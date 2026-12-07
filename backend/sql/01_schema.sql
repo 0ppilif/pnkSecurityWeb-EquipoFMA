@@ -6,15 +6,10 @@
 --   - FK con integridad referencial
 --   - UNIQUE en email
 
-CREATE DATABASE pnksecurity
-  ENCODING 'UTF8'
-  LC_COLLATE 'es_CL.UTF-8'
-  LC_CTYPE 'es_CL.UTF-8'
-  TEMPLATE template0;
+-- Docker: la BD ya existe (POSTGRES_DB=pnksecurity), no se necesita CREATE DATABASE
+-- psql manual: psql -U postgres -d pnksecurity -f 01_schema.sql
 
-\c pnksecurity;
-
-CREATE TABLE usuarios (
+CREATE TABLE IF NOT EXISTS usuarios (
   id           SERIAL PRIMARY KEY,
   nombre       VARCHAR(200) NOT NULL,
   email        VARCHAR(255) NOT NULL UNIQUE,
@@ -23,7 +18,7 @@ CREATE TABLE usuarios (
   creado_en    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE incidentes (
+CREATE TABLE IF NOT EXISTS incidentes (
   id            SERIAL PRIMARY KEY,
   titulo        VARCHAR(200) NOT NULL,
   descripcion   TEXT         NOT NULL,

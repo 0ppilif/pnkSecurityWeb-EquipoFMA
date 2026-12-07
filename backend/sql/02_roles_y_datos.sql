@@ -1,8 +1,5 @@
--- 02_roles_y_datos.sql
--- Ejecutar conectado a la base pnksecurity como superusuario
--- psql -U postgres -d pnksecurity -f 02_roles_y_datos.sql
-
-\c pnksecurity;
+-- Docker: ya conectado a pnksecurity via POSTGRES_DB
+-- psql manual: psql -U postgres -d pnksecurity -f 02_roles_y_datos.sql
 
 -- ─── Rol de aplicación (mínimo privilegio) ───────────────────────────────────
 DO $$

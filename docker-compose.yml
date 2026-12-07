@@ -1,0 +1,59 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pnksecurity
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./backend/sql/02_roles_y_datos.sql:/docker-entrypoint-initdb.d/02_roles_y_datos.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pnksecurity"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: pnksecurity
+      DB_USER: pnk_app_user
+      DB_PASSWORD: PnkApp2024!Secure
+      JWT_SECRET: pnksecurity_jwt_secret_dev_only_change_in_prod_32c
+      JWT_EXPIRES_IN: 8h
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:
