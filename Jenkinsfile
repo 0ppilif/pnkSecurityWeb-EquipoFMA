@@ -8,9 +8,9 @@ pipeline {
   }
 
   environment {
-    DEPLOY_HOST  = 'IP_PRIVADA_FRONT'
+    DEPLOY_HOST  = '98.95.9.216'
     DEPLOY_USER  = 'deploy'
-    VITE_API_URL = 'http://IP_PRIVADA_O_PUBLICA_BACK:3000'
+    VITE_API_URL = 'http://98.95.9.216:3000'
     NODE_OPTIONS = '--max-old-space-size=384'
   }
 

@@ -47,7 +47,7 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: http://localhost:3000
+        VITE_API_URL: http://98.95.9.216:3000
     restart: unless-stopped
     depends_on:
       backend:
