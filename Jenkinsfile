@@ -8,14 +8,12 @@ pipeline {
   }
 
   environment {
-    DEPLOY_HOST  = '98.95.9.216'
+    DEPLOY_HOST  = '172.31.24.152'
     DEPLOY_USER  = 'deploy'
-    VITE_API_URL = 'http://98.95.9.216:3000'
     NODE_OPTIONS = '--max-old-space-size=384'
   }
 
   stages {
-
     stage('Obtener codigo') {
       steps {
         checkout scm
@@ -41,7 +39,7 @@ pipeline {
         script {
           def commit = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
           dir('frontend') {
-            sh "VITE_API_URL=${VITE_API_URL} npm run build"
+            sh 'VITE_API_URL="" npm run build'
             writeFile file: 'dist/version.txt', text: commit
           }
         }
@@ -52,8 +50,6 @@ pipeline {
       steps {
         sshagent(credentials: ['pnk-front-ssh']) {
           sh '''
-            mkdir -p ~/.ssh
-            ssh-keyscan -H ${DEPLOY_HOST} >> ~/.ssh/known_hosts
             rsync -r --delete --chmod=D755,F644 \
               -e "ssh -o StrictHostKeyChecking=yes" \
               frontend/dist/ \
@@ -78,7 +74,7 @@ pipeline {
           if (remoteVersion != commit) {
             error("Versión desplegada '${remoteVersion}' no coincide con commit '${commit}'")
           }
-          echo "✔ Despliegue verificado: ${commit}"
+          echo "Despliegue verificado: ${commit}"
         }
       }
     }
