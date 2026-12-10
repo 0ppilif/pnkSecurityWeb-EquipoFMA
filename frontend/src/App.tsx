@@ -22,8 +22,8 @@ export default function App() {
     else        localStorage.removeItem(STORAGE_KEY);
   }, [sesion]);
 
-  function handleLogin(s: Sesion) { setSesion(s); }
-  function handleLogout()         { setSesion(null); }
+  function handleLogin(s: Sesion) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); setSesion(s); }
+  function handleLogout()         { localStorage.removeItem(STORAGE_KEY); setSesion(null); }
 
   if (!sesion) return <Login onLogin={handleLogin} />;
 
