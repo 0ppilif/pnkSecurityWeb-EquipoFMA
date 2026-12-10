@@ -10,6 +10,11 @@ pipeline {
   environment {
     DEPLOY_HOST  = '172.31.24.152'
     DEPLOY_USER  = 'deploy'
+    DB_HOST      = '127.0.0.1'
+    DB_PORT      = '5432'
+    DB_NAME      = 'pnksecurity'
+    DB_USER      = 'pnk_app_user'
+    DB_PASSWORD  = 'PnkApp2024!Secure'
     JWT_SECRET   = 'pnksecurity_test_secret_32_chars_min'
     NODE_OPTIONS = '--max-old-space-size=384'
   }
