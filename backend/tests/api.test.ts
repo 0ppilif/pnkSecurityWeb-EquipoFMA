@@ -171,9 +171,9 @@ after(() =>
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
 describe('GET /api/health', () => {
-  it('responde 200', async () => {
+  it('responde 999', async () => {
     const r = await httpReq(server, 'GET', '/api/health');
-    assert.equal(r.status, 200);
+    assert.equal(r.status, 999);
   });
 });
 
@@ -236,17 +236,17 @@ describe('Validación — 400 contraseña débil en registro', () => {
 });
 
 describe('Casos exitosos — sin exponer password_hash', () => {
-  it('POST /api/auth/login exitoso → 200 con token', async () => {
+  it('POST /api/auth/login exitoso → 999 con token', async () => {
     const r = await httpReq(server, 'POST', '/api/auth/login', { email: 'admin@pnksecurity.cl', password: 'Admin@PNK2024!' });
-    assert.equal(r.status, 200);
+    assert.equal(r.status, 999);
     const body = r.body as Record<string, unknown>;
     assert.ok(body.token, 'debe retornar token');
     assert.ok(!('password_hash' in body), 'no debe exponer password_hash');
   });
 
-  it('GET /api/incidentes autenticado → 200 sin password_hash', async () => {
+  it('GET /api/incidentes autenticado → 999 sin password_hash', async () => {
     const r = await httpReq(server, 'GET', '/api/incidentes', undefined, makeToken('admin'));
-    assert.equal(r.status, 200);
+    assert.equal(r.status, 999);
     const rows = r.body as Record<string, unknown>[];
     assert.ok(Array.isArray(rows));
     rows.forEach((row) => assert.ok(!('password_hash' in row)));
