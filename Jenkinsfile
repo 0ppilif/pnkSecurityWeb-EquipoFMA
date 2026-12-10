@@ -10,6 +10,7 @@ pipeline {
   environment {
     DEPLOY_HOST  = '172.31.24.152'
     DEPLOY_USER  = 'deploy'
+    JWT_SECRET   = 'pnksecurity_test_secret_32_chars_min'
     NODE_OPTIONS = '--max-old-space-size=384'
   }
 
